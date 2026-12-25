@@ -4,7 +4,7 @@ import anthropic
 import openai
 
 class AIManager:
-    def __init__(self, model: str = "claude-3-5-sonnet-20240620"):
+    def __init__(self, model: str = "claude-sonnet-5-6"):
         self.model = model
         self.anthropic_client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
         base_url = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1/chat/completions")
@@ -29,13 +29,19 @@ class AIManager:
     def _generate_with_anthropic(self, prompt: str, system: str) -> str:
         response = self.anthropic_client.messages.create(
             model=self.model,
-            max_tokens=8192,
+            max_tokens=16000,
             system=system,
             messages=[
                 {"role": "user", "content": prompt}
             ]
         )
-        return response.content[0].text
+        if response.stop_reason == "refusal":
+            raise RuntimeError(f"{self.model} declined the request")
+        # Current models can return thinking blocks before the text.
+        text = "".join(block.text for block in response.content if block.type == "text")
+        if not text:
+            raise RuntimeError(f"{self.model} returned no text (stop_reason={response.stop_reason})")
+        return text
 
     def _generate_with_openai(self, prompt: str, system: str) -> str:
         response = self.openai_client.chat.completions.create(
