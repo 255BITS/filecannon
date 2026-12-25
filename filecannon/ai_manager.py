@@ -38,7 +38,10 @@ class AIManager:
         if response.stop_reason == "refusal":
             raise RuntimeError(f"{self.model} declined the request")
         # Current models can return thinking blocks before the text.
-        return "".join(block.text for block in response.content if block.type == "text")
+        text = "".join(block.text for block in response.content if block.type == "text")
+        if not text:
+            raise RuntimeError(f"{self.model} returned no text (stop_reason={response.stop_reason})")
+        return text
 
     def _generate_with_openai(self, prompt: str, system: str) -> str:
         response = self.openai_client.chat.completions.create(
