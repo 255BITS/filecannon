@@ -23,7 +23,7 @@ filecannon <prompt> [options]
 ### Options:
 
 - `-e, --example`: Path to example file(s) (can be used multiple times)
-- `-m, --model`: Model to use (default: claude-3-5-sonnet-20240620)
+- `-m, --model`: Model to use (default: claude-sonnet-5-6)
 - `-o, --output`: Output directory (default: current directory)
 
 ### Example:
@@ -63,7 +63,7 @@ This component allows XML use of tools by FileCannon. The specific methods are n
 
 FileCannon supports the following AI models:
 
-- Claude 3.5 Sonnet (default)
+- Claude Sonnet 5.6 (default)
 - OpenAI models (configurable)
 
 ## Available CSS styles

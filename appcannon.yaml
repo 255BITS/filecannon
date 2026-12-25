@@ -24,7 +24,7 @@ cli:
       long_flag: --model
       type: str
       help: "Model to use"
-      default: "claude-3-5-sonnet-20240620"
+      default: "claude-sonnet-5-6"
     - name: output
       flag: -o
       long_flag: --output
